@@ -101,6 +101,11 @@ PlasmoidItem {
     property var glowColors: []                 // un color por barra: el que más contrasta con esa barra
     property bool coveredActive: false          // una ventana tapa el widget según pauseRule
     property bool coverSent: false              // ya se avisó al puente al menos una vez
+    // Silencio de más de 2 s y nada que animar (peaks y movimiento suave ya en 0): las barras no
+    // cambian, así que se consulta 4 veces por segundo en vez de a los fps. Al volver el audio
+    // las barras reaparecen con 250 ms de retraso como mucho.
+    readonly property bool idle: silentCount > silenceFrames && !peaksActive && !easing
+    readonly property int idlePollMs: 250
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
@@ -662,7 +667,7 @@ PlasmoidItem {
     }
 
     Timer {
-        interval: root.bridgePaused ? 1000 : root.pollMs
+        interval: root.bridgePaused ? 1000 : root.idle ? root.idlePollMs : root.pollMs
         running: !root.coveredActive
         repeat: true
         onTriggered: {

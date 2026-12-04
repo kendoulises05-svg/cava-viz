@@ -1303,6 +1303,11 @@ _rejected = {"at": -1e9}
 
 
 class Handler(BaseHTTPRequestHandler):
+    # HTTP/1.1: el widget reutiliza la conexión (keep-alive) en vez de abrir una conexión y un
+    # hilo nuevos en cada frame. Requiere Content-Length en TODAS las respuestas (send() y los
+    # 400/403 lo mandan).
+    protocol_version = "HTTP/1.1"
+    timeout = 30   # una conexión inactiva libera su hilo
     def send(self, body, ctype="text/plain"):
         self.send_response(200)
         self.send_header("Content-Type", ctype)

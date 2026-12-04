@@ -74,6 +74,9 @@ PartOf=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/python3 "$REPO_DIR/cava_bridge.py"
+# glibc crea una arena de memoria por hilo y no la devuelve: con muchos hilos el puente
+# llegaba a ~110 MB. Con 2 arenas basta (el trabajo pesado es corto y poco frecuente).
+Environment=MALLOC_ARENA_MAX=2
 Restart=on-failure
 RestartSec=3
 
@@ -88,7 +91,10 @@ info "Puente instalado y reiniciado."
 
 # ---------- 4. Widget ----------
 cd "$REPO_DIR/$PLASMOID_ID"
-if kpackagetool6 -t Plasma/Applet -l 2>/dev/null | grep -qx "$PLASMOID_ID"; then
+# Lista guardada antes de buscar: con pipefail, "grep -q" corta el pipe al encontrar la línea,
+# kpackagetool6 recibe SIGPIPE y el if tomaba el widget por no instalado
+installed=$(kpackagetool6 -t Plasma/Applet -l 2>/dev/null || true)
+if grep -qx "$PLASMOID_ID" <<< "$installed"; then
     kpackagetool6 -t Plasma/Applet -u . >/dev/null
     info "Widget actualizado."
     FIRST_TIME=0

@@ -139,6 +139,10 @@ cava en Konsole con colores del wallpaper: `cava -p ~/.config/cava/terminal.conf
 - **Python**: el servicio usa `/usr/bin/python3`; Pillow se instala con `apt install python3-pil`, no con pip. El `python3` de la terminal del usuario puede ser otro intérprete.
 - **Descargas** del usuario están en `~/Descargas`, no `~/Downloads`.
 - `git add` con una ruta inexistente cancela todo el comando.
+- **Silencio (2026-12-04)**: `sleep_timer = 3` en `raw.conf` duerme cava tras 3 s sin audio (deja de escribir frames, el último queda en ceros; despierta en ~1 s). El widget pasa a 4 consultas/s (`root.idle`) cuando lleva 2 s en silencio sin peaks ni movimiento. Medido en silencio: total 16.3% -> 8.1% (base con el widget apagado: ~7%).
+- **Puente en HTTP/1.1** (keep-alive): antes cada frame abría conexión e hilo nuevos (miles de TIME-WAIT). Toda respuesta debe llevar `Content-Length`. Con `MALLOC_ARENA_MAX=2` en el servicio el puente bajó de ~110 MB a ~40 MB.
+- **`install.sh` y pipefail**: `cmd | grep -q` puede dar falso negativo (SIGPIPE a `cmd`); guardar la salida en una variable antes de buscar.
+- Con audio (170 barras, espejo, 2026-12-04): 45 fps + glow 19.7% total; sin glow 17.6%; 30 fps sin glow 16.4%. Lo que más ahorra es `pauseRule=3` con Krohnkite (el widget tapado queda como apagado, ~7%).
 
 ## Commit final de cada tarea
 
