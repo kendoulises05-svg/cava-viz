@@ -1307,6 +1307,7 @@ class Handler(BaseHTTPRequestHandler):
     # hilo nuevos en cada frame. Requiere Content-Length en TODAS las respuestas (send() y los
     # 400/403 lo mandan).
     protocol_version = "HTTP/1.1"
+    disable_nagle_algorithm = True   # sin esto, keep-alive + delayed ACK = 40 ms por frame (~22 fps)
     timeout = 30   # una conexión inactiva libera su hilo
     def send(self, body, ctype="text/plain"):
         self.send_response(200)
