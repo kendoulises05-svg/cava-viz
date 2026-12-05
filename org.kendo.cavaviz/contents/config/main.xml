@@ -32,6 +32,8 @@
     <entry name="twoColorLow" type="String"><default>#3daee9</default></entry>
     <entry name="twoColorHigh" type="String"><default>#ff2bd6</default></entry>
     <entry name="colorBlend" type="Double"><default>0.85</default></entry>
+    <!-- Iluminación de todas las barras (todos los modos): -1 = negro, 0 = sin cambio, 1 = blanco (luminosidad HSL) -->
+    <entry name="colorLight" type="Double"><default>0.0</default></entry>
     <!-- Por zona: true = intercambia los colores entre zonas (zorro naranja -> barras azules) -->
     <entry name="zoneSwap" type="Bool"><default>false</default></entry>
     <!-- Estilos guardados (página Estilos): JSON [{"name": "...", "cfg": {clave: valor}}] -->
@@ -53,6 +55,8 @@
     <!-- Glow que pulsa con los graves -->
     <entry name="glowEnabled" type="Bool"><default>false</default></entry>
     <entry name="glowStrength" type="Double"><default>0.6</default></entry>
+    <!-- Grosor del glow: multiplica cuánto sobresale de la barra (y el trazo en la onda) -->
+    <entry name="glowWidth" type="Double"><default>1.0</default></entry>
     <!-- 0 = mismo color que la barra, 1 = contraste con la barra (automático) -->
     <entry name="glowColorMode" type="Int"><default>1</default></entry>
     <!-- Rotación de wallpaper (la ejecuta el puente) -->

@@ -17,6 +17,7 @@ KCM.SimpleKCM {
     property alias cfg_twoColorsCustom: twoCustom.checked
     property string cfg_twoColorLow
     property string cfg_twoColorHigh
+    property alias cfg_colorLight: colorLight.value
 
     // Paleta propia como lista (se guarda como "#aaaaaa,#bbbbbb,...")
     readonly property var customColors: cfg_customPalette.split(",").filter(function (h) { return h.trim() !== "" })
@@ -231,6 +232,30 @@ KCM.SimpleKCM {
             visible: chosenMode === 5 && cfg_paletteIndex < 0
             text: "El primero va en los graves y el último en los agudos."
             opacity: 0.7
+        }
+
+        // ---------- Para todos los modos ----------
+        RowLayout {
+            Kirigami.FormData.label: "Iluminación:"
+            QQC2.Slider { id: colorLight; from: -1.0; to: 1.0; stepSize: 0.05 }
+            QQC2.Label {
+                text: (colorLight.value > 0 ? "+" : "") + Math.round(colorLight.value * 100) + "%"
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 2.5
+            }
+            QQC2.ToolButton {
+                icon.name: "edit-undo"
+                enabled: colorLight.value !== 0
+                onClicked: colorLight.value = 0
+                QQC2.ToolTip.text: "Volver a 0"
+                QQC2.ToolTip.visible: hovered
+            }
+        }
+
+        QQC2.Label {
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            wrapMode: Text.WordWrap
+            opacity: 0.7
+            text: "Aclara (+) u oscurece (−) el color de todas las barras sin cambiar su tono. El glow lo sigue."
         }
 
         QQC2.Label {

@@ -19,6 +19,7 @@ KCM.SimpleKCM {
     property alias cfg_bassLayout: bassLayout.currentIndex
     property alias cfg_glowEnabled: glowEnabled.checked
     property alias cfg_glowStrength: glowStrength.value
+    property alias cfg_glowWidth: glowWidth.value
     property alias cfg_glowColorMode: glowColorMode.currentIndex
     property alias cfg_pauseRule: pauseRule.currentIndex
     property alias cfg_terminalPause: terminalPause.checked
@@ -116,6 +117,13 @@ KCM.SimpleKCM {
             enabled: glowEnabled.checked
             QQC2.Slider { id: glowStrength; from: 0.1; to: 1.0; stepSize: 0.05 }
             QQC2.Label { text: Math.round(glowStrength.value * 100) + "%" }
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: "Grosor:"
+            enabled: glowEnabled.checked
+            QQC2.Slider { id: glowWidth; from: 0.5; to: 3.0; stepSize: 0.25 }
+            QQC2.Label { text: Math.round(glowWidth.value * 100) + "%" }
         }
 
         QQC2.ComboBox {

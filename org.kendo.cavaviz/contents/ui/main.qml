@@ -38,10 +38,12 @@ PlasmoidItem {
     readonly property color twoColorLow: Plasmoid.configuration.twoColorLow
     readonly property color twoColorHigh: Plasmoid.configuration.twoColorHigh
     readonly property real colorBlend: Plasmoid.configuration.colorBlend
+    readonly property real colorLight: Plasmoid.configuration.colorLight       // -1 negro, 0 igual, 1 blanco
     readonly property int audioChannels: Plasmoid.configuration.audioChannels   // 0 stereo, 1 mono
     readonly property int bassLayout: Plasmoid.configuration.bassLayout         // 0 normal, 1 invertida
     readonly property bool glowEnabled: Plasmoid.configuration.glowEnabled
     readonly property real glowStrength: Plasmoid.configuration.glowStrength
+    readonly property real glowWidth: Plasmoid.configuration.glowWidth         // multiplica el grosor del glow
     readonly property int glowColorMode: Plasmoid.configuration.glowColorMode   // 0 igual a la barra, 1 contraste con la barra
     readonly property bool showPeaks: Plasmoid.configuration.showPeaks
     readonly property real peakFall: Plasmoid.configuration.peakFall
@@ -205,6 +207,7 @@ PlasmoidItem {
     onWallSecondChanged: glowDebounce.restart()
     onBaseColorChanged: glowDebounce.restart()
     onColorBlendChanged: glowDebounce.restart()
+    onColorLightChanged: glowDebounce.restart()
     onBassLayoutChanged: glowDebounce.restart()
     onFixedColorChanged: glowDebounce.restart()
     onPaletteIndexChanged: glowDebounce.restart()
@@ -323,10 +326,23 @@ PlasmoidItem {
                 highColor = readable(highColor, mid)
             }
         }
+        // Iluminación (todos los modos): al final, así también aclara u oscurece lo que dejó readable()
+        if (colorLight !== 0) {
+            for (i = 0; i < n; i++) cols[i] = lighten(cols[i])
+            // Solo en intensidad: ahí lowColor/highColor se recalculan arriba; en los demás modos se acumularía
+            if (colorStyle === 3) { lowColor = lighten(lowColor); highColor = lighten(highColor) }
+        }
         barColors = cols
         var ws = []
         for (i = 0; i < 9; i++) ws.push(cols[Math.round(i / 8 * (n - 1))])
         waveStops = ws
+    }
+
+    // Luminosidad HSL hacia blanco (+) o hacia negro (-), sin cambiar el tono: una barra negra sube a gris
+    function lighten(c) {
+        var l = c.hslLightness
+        l = colorLight > 0 ? l + (1 - l) * colorLight : l * (1 + colorLight)
+        return Qt.hsla(c.hslHue < 0 ? 0 : c.hslHue, c.hslSaturation, l, 1)
     }
 
     function colorDist(a, b) {
@@ -762,7 +778,7 @@ PlasmoidItem {
                 Rectangle {
                     readonly property real lv: (root.levels[index] || 0) / 100
                     readonly property real barW: Math.min(root.barWidth, area.slotWidth)
-                    readonly property real spread: Math.max(2, barW)
+                    readonly property real spread: Math.max(2, barW) * root.glowWidth
                     readonly property real line: area.height * root.mirrorLine
                     readonly property real h: root.orientation === 1
                                               ? Math.max(1, line * lv)
@@ -902,7 +918,7 @@ PlasmoidItem {
                 preferredRendererType: Shape.CurveRenderer
                 ShapePath {
                     strokeColor: root.glowSingle
-                    strokeWidth: Math.max(6, root.barWidth * 2.5)
+                    strokeWidth: Math.max(6, root.barWidth * 2.5) * root.glowWidth
                     fillColor: "transparent"
                     capStyle: ShapePath.RoundCap
                     joinStyle: ShapePath.RoundJoin

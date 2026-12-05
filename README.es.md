@@ -19,7 +19,7 @@ Un widget visualizador de audio para el escritorio de KDE Plasma 6. Dibuja barra
 - Movimiento suave: un deslizador opcional que suaviza el movimiento (sube más rápido de lo que baja, así los golpes se siguen notando).
 - Stereo o mono, con distribución de frecuencias normal o invertida.
 - Peaks, ocultar en silencio y transiciones suaves de color.
-- Glow que pulsa con los graves, con el color de la barra o un color de contraste automático.
+- Glow que pulsa con los graves, con el color de la barra o un color de contraste automático, con intensidad y grosor ajustables.
 
 **Estilos**
 - Guarda el aspecto actual (forma, colores, glow, movimiento suave) con un nombre y vuelve a él con un clic, además de 5 estilos listos (Configurar > Estilos).
@@ -87,7 +87,7 @@ Clic derecho sobre el widget > **Configure Cava Viz**:
 |---|---|
 | Estilos | Guardar, usar, reemplazar y borrar estilos; estilos listos |
 | Wave | Estilo, movimiento suave, grosor y hueco, orientación, línea del espejo, canales y distribución de audio, glow, fps, pausar cuando, pausa con cava en terminal, peaks, ocultar en silencio |
-| Color | Modo de color y sus opciones (mezcla del accent, intercambio de colores entre zonas, color fijo, paleta) |
+| Color | Modo de color y sus opciones (mezcla del accent, intercambio de colores entre zonas, color fijo, paleta) e iluminación para todos los modos |
 | Wallpaper | Activar rotación, carpeta, orden, intervalo, botón de siguiente wallpaper |
 | Keyboard Shortcuts | Atajo para "siguiente wallpaper" |
 

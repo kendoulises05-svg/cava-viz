@@ -46,9 +46,13 @@ QML no puede leer un stream continuo ni archivos locales (`XMLHttpRequest` sobre
 
 ### Claves de configuración (main.xml)
 
-`shape smoothing barWidth barGap orientation mirrorLine mirrorOpacity colorMode(antigua) colorStyle fixedColor paletteIndex customPalette twoColorsCustom twoColorLow twoColorHigh savedStyles colorBlend zoneSwap showPeaks peakFall hideOnSilence fps audioChannels bassLayout glowEnabled glowStrength glowColorMode rotationEnabled rotationDir rotationIntervalSec rotationOrder pauseRule terminalPause`
+`shape smoothing barWidth barGap orientation mirrorLine mirrorOpacity colorMode(antigua) colorStyle fixedColor paletteIndex customPalette twoColorsCustom twoColorLow twoColorHigh savedStyles colorBlend colorLight zoneSwap showPeaks peakFall hideOnSilence fps audioChannels bassLayout glowEnabled glowStrength glowWidth glowColorMode rotationEnabled rotationDir rotationIntervalSec rotationOrder pauseRule terminalPause`
 
 Se leen en QML con `Plasmoid.configuration.<clave>`; en las páginas de config con `property alias cfg_<clave>`.
+Clave nueva de forma o color: agregarla también a `styleKeys` y como `cfg_` en `configStyles.qml` (si no, los estilos guardados no la incluyen).
+
+- `colorLight` (-1 a 1, Color > Iluminación): luminosidad HSL de todas las barras, sin cambiar el tono (`lighten()` en `recomputeColors`, al final, después de `readable()`). `lowColor`/`highColor` solo se aclaran en modo intensidad, porque solo ahí se recalculan en cada llamada (en los demás se acumularía).
+- `glowWidth` (0.5 a 3, Wave > Glow > Grosor): multiplica cuánto sobresale el glow de cada barra y el trazo del glow de la onda. El disco del modo circular no cambia.
 
 ### Endpoints del puente
 
@@ -140,7 +144,9 @@ cava en Konsole con colores del wallpaper: `cava -p ~/.config/cava/terminal.conf
 - **Descargas** del usuario están en `~/Descargas`, no `~/Downloads`.
 - `git add` con una ruta inexistente cancela todo el comando.
 - **Silencio (2026-12-04)**: `sleep_timer = 3` en `raw.conf` duerme cava tras 3 s sin audio (deja de escribir frames, el último queda en ceros; despierta en ~1 s). El widget pasa a 4 consultas/s (`root.idle`) cuando lleva 2 s en silencio sin peaks ni movimiento. Medido en silencio: total 16.3% -> 8.1% (base con el widget apagado: ~7%).
-- **Puente en HTTP/1.1** (keep-alive): antes cada frame abría conexión e hilo nuevos (miles de TIME-WAIT). Toda respuesta debe llevar `Content-Length`. Con `MALLOC_ARENA_MAX=2` en el servicio el puente bajó de ~110 MB a ~40 MB.
+- **Puente en HTTP/1.1** (keep-alive): antes cada frame abría conexión e hilo nuevos (miles de TIME-WAIT). Toda respuesta debe llevar `Content-Length`.
+- **Keep-alive necesita `disable_nagle_algorithm = True`** (2026-12-04): `BaseHTTPRequestHandler` manda headers y cuerpo en dos escrituras; con Nagle el cuerpo espera el ACK y Qt lo retrasa 40 ms (delayed ACK). Cada consulta tardaba ~41 ms y el widget recibía ~22 frames/s aunque pidiera 60 ("no va fluido"). Con `TCP_NODELAY`: 0.7 ms y 58 frames/s. Señal: latencia local fija de ~40 ms. Medir sobre **una misma conexión** (`http.client` en un bucle); `curl` abre una nueva cada vez y sale bien igual.
+- **Por zona, grises reales** (2026-12-04): `vivid()` del puente solo sube el brillo (mínimo 0.82) de los colores con tono; un gris conserva su brillo (fondo negro = barras negras, blanco = blancas, a pedido del usuario). En el widget, en modo zona las barras grises no pasan por `readable()` (las invertía según el fondo). Para aclararlas está `colorLight`. Con `MALLOC_ARENA_MAX=2` en el servicio el puente bajó de ~110 MB a ~40 MB.
 - **`install.sh` y pipefail**: `cmd | grep -q` puede dar falso negativo (SIGPIPE a `cmd`); guardar la salida en una variable antes de buscar.
 - Con audio (170 barras, espejo, 2026-12-04): 45 fps + glow 19.7% total; sin glow 17.6%; 30 fps sin glow 16.4%. Lo que más ahorra es `pauseRule=3` con Krohnkite (el widget tapado queda como apagado, ~7%).
 

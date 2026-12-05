@@ -19,7 +19,7 @@ An audio visualizer widget for the KDE Plasma 6 desktop. It draws thin, reactive
 - Smooth motion: an optional slider that eases the movement (rises faster than it falls, so beats still show).
 - Stereo or mono, with normal or inverted frequency layout.
 - Peak caps, hide on silence and smooth color transitions.
-- Glow that pulses with the bass, using the bar color or an automatic contrasting color.
+- Glow that pulses with the bass, using the bar color or an automatic contrasting color, with adjustable strength and width.
 
 **Styles**
 - Save the current look (shape, colors, glow, smooth motion) with a name and switch back with one click, plus 5 ready-made styles (Configure > Estilos).
@@ -87,7 +87,7 @@ Right-click the widget > **Configure Cava Viz**:
 |---|---|
 | Estilos | Save, use, replace and delete styles; ready-made styles |
 | Wave | Style, smooth motion, bar width and gap, orientation, mirror line, audio channels and layout, glow, fps, pause when, pause with cava in a terminal, peaks, hide on silence |
-| Color | Color mode and its options (accent blend, color swap between zones, fixed color, palette) |
+| Color | Color mode and its options (accent blend, color swap between zones, fixed color, palette) and lightness for every mode |
 | Wallpaper | Enable rotation, folder, order, interval, next wallpaper button |
 | Keyboard Shortcuts | Shortcut for "next wallpaper" |
 

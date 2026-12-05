@@ -13,9 +13,9 @@ KCM.SimpleKCM {
 
     // Lo que entra en un estilo (no entran fps, pausas, audio ni rotación del wallpaper)
     readonly property var styleKeys: ["shape", "smoothing", "barWidth", "barGap", "orientation", "mirrorLine",
-        "mirrorOpacity", "showPeaks", "peakFall", "glowEnabled", "glowStrength", "glowColorMode", "colorStyle",
+        "mirrorOpacity", "showPeaks", "peakFall", "glowEnabled", "glowStrength", "glowWidth", "glowColorMode", "colorStyle",
         "colorBlend", "zoneSwap", "fixedColor", "paletteIndex", "customPalette", "twoColorsCustom",
-        "twoColorLow", "twoColorHigh"]
+        "twoColorLow", "twoColorHigh", "colorLight"]
 
     property int cfg_shape
     property real cfg_smoothing
@@ -28,9 +28,11 @@ KCM.SimpleKCM {
     property real cfg_peakFall
     property bool cfg_glowEnabled
     property real cfg_glowStrength
+    property real cfg_glowWidth
     property int cfg_glowColorMode
     property int cfg_colorStyle
     property real cfg_colorBlend
+    property real cfg_colorLight
     property bool cfg_zoneSwap
     property string cfg_fixedColor
     property int cfg_paletteIndex
