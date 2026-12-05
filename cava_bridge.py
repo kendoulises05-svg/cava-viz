@@ -1142,12 +1142,13 @@ def area_colors(img, n, left, right, top, bottom):
 
 def vivid(rgb):
     """Color de barra que siempre se ve: brillo alto y, si tiene tono, más saturado.
-    Un gris queda gris claro (no se inventa un tono)."""
+    Un gris conserva su brillo real: fondo negro = barra negra, blanco = blanca (no se inventa un tono)."""
     h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
     s *= min(1.0, v / 0.3)      # en píxeles casi negros el tono es ruido
     if s > 0.12:
         s = min(1.0, max(s * 1.3, 0.55))
-    r, g, b = colorsys.hsv_to_rgb(h, s, max(v, 0.82))
+        v = max(v, 0.82)          # con tono: vivo y claro
+    r, g, b = colorsys.hsv_to_rgb(h, s, v)   # gris: su brillo real (negro sigue negro)
     return [round(r * 255), round(g * 255), round(b * 255)]
 
 

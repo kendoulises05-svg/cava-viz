@@ -314,7 +314,9 @@ PlasmoidItem {
         // (fondo claro o blanco), pasa a casi negro conservando el tono.
         var fromWall = colorStyle <= 3 && !(colorStyle === 0 && twoColorsCustom)
         if (fromWall && wallBg.length === n) {
-            for (i = 0; i < n; i++) cols[i] = readable(cols[i], wallBg[i])
+            // Por zona: una barra gris se queda del color real de su zona (negro sobre negro, blanco sobre blanco)
+            for (i = 0; i < n; i++)
+                if (!(colorStyle === 1 && cols[i].hsvSaturation < 0.15)) cols[i] = readable(cols[i], wallBg[i])
             if (colorStyle === 3) {   // intensidad: el degradado vertical usa dos colores para todas
                 var mid = wallBg[Math.floor(n / 2)]
                 lowColor = readable(lowColor, mid)

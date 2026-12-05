@@ -39,7 +39,7 @@ KCM.SimpleKCM {
             opacity: 0.7
             text: [
                 "Un color en los graves que se mezcla hacia otro en los agudos.",
-                "Cada barra toma el color del fondo que tiene encima, siempre vivo y claro para que se vea.",
+                "Cada barra toma el color del fondo que tiene encima, vivo y claro si tiene tono; negro, gris o blanco se quedan tal cual.",
                 "Los colores principales del fondo, repartidos de graves a agudos.",
                 "Las barras bajas usan un color del fondo y las altas otro: el color sube con el volumen.",
                 "Un solo color para todo.",

@@ -29,7 +29,7 @@ Un widget visualizador de audio para el escritorio de KDE Plasma 6. Dibuja barra
 | Modo | Qué hace |
 |---|---|
 | Dos colores | Los graves usan el color de acento de Plasma y los agudos se mezclan hacia el color del wallpaper más distinto a él, o eliges tú los dos colores |
-| Por zona del fondo | Cada barra toma el color de la zona del wallpaper donde está, siempre claro y saturado para que se vea. Opción para intercambiar colores entre zonas |
+| Por zona del fondo | Cada barra toma el color de la zona del wallpaper donde está, claro y saturado si tiene tono; las zonas negras, grises o blancas conservan su color real. Opción para intercambiar colores entre zonas |
 | Degradado del fondo | Los colores principales del wallpaper (hasta 4), repartidos de graves a agudos |
 | Por intensidad | Las barras bajas usan un color del wallpaper y las altas otro: el color sube con el volumen |
 | Color fijo | Un color que eliges tú |
